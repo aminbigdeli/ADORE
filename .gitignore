@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.cache/
+outputs/runs/
+outputs/traces/
+outputs/eval_results.json
+outputs/comparison.md
+.venv/
+*.egg-info/

@@ -1,0 +1,55 @@
+llm:
+  provider: openai
+  base_url: null                        # null => OpenAI default; set for OpenRouter etc.
+  api_key_env: OPENAI_API_KEY
+  reformulator_model: gpt-4.1
+  judge_model: gpt-4.1
+  reformulator_temperature: 1.0
+  judge_temperature: 0.0
+  reformulator_max_tokens: 128          # max output tokens per pseudo-passage
+  judge_max_tokens: 256
+  max_retries: 3
+  cache_dir: .cache/llm
+  num_threads: 4                        # parallel LLM calls within a round
+
+judge:
+  template: prompts/qrel_zeroshot_bing.yaml
+
+searcher:
+  retrieval_depth: 1000                 # BM25 hits per round (deep pool)
+  judge_depth: 10                       # new top-10 docs judged per round
+  snippet_max_tokens: 500
+  cache_dir: .cache/bm25
+  # Optional overrides; leave null to use registry values.
+  index_path_override: null
+  bm25_k1_override: null
+  bm25_b_override: null
+
+registry:
+  dataset_registry_path: benchmarks.yaml
+
+reformulator:
+  k_pseudo_refs: 5                      # pseudo-passages generated per round
+  alpha_repeat: 5                       # alpha (query term repetition factor)
+  round1_temperature: 1.0
+  round1_max_tokens: 128
+  iter_prompt_yaml: prompts/feedback_conditioned_reformulator.yaml
+  max_chars: 320                        # max chars per evidence snippet in iter prompt
+
+agent:
+  max_rounds: 5
+  evidence_scope: previous_round        # all | previous_round | previous_round_new
+  termination_all_score_3: true
+  termination_coverage_saturation: true
+  saturation_min_new_docs: 1
+  saturation_consecutive_rounds: 2
+
+eval:
+  benchmark: msmarco-v1-passage.trecdl2019  # registry key or alias (dl19, dl20, scifact, ...)
+  run_output: outputs/runs/{benchmark}.run
+  trace_output_dir: outputs/traces/{benchmark}
+  qrels_cache_dir: .cache/qrels
+  parallelism: 4
+  output_top_k: 1000
+  run_tag: adore
+  metrics: null                         # null => use registry defaults (ndcg_cut.10, etc.)

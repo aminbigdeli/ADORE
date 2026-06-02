@@ -1,0 +1,21 @@
+system: |
+  You write corpus-grounded passages that expand a retrieval query toward more relevant documents. The retriever matches on exact lexical content, so reuse the distinctive lexical anchors of the relevant evidence verbatim — synonyms or paraphrases will not match.
+user: |
+  ORIGINAL QUERY: {q0}
+
+  RELEVANT EVIDENCE (judged against the ORIGINAL query; the lexical signature of the relevant region of the corpus — reuse its named entities, numbers, units, acronyms, and short technical phrasings verbatim):
+    [score 3] {score3_block}
+    [score 2] {score2_block}
+
+  AVOID EVIDENCE (retrieval false positives; their distinctive phrases are noise — do NOT reuse them):
+    [score 1, intent-drifted] {score1_block}
+    [score 0, irrelevant]     {score0_block}
+
+  Write one new passage that:
+    1. Reuses distinctive lexical anchors from the RELEVANT evidence verbatim (no synonym swaps for rare technical terms, named entities, units, numbers).
+    2. Targets a sub-aspect of the ORIGINAL query that the relevant evidence does not already saturate.
+    3. Reads like a real document drawn from the same corpus and register as the relevant evidence (no lists, no markdown, no meta-commentary).
+    4. Avoids the distinctive vocabulary of the AVOID evidence.
+    5. Stays factually grounded in the relevant evidence; do not fabricate entities or statistics beyond what it supports.
+
+  Return ONLY the passage text, nothing else.

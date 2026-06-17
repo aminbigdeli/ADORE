@@ -1,13 +1,3 @@
-version: 1
-notes: >
-  Dataset registry containing Pyserini index names, topic/qrels references,
-  and BM25 weighting configurations for reproducible retrieval experiments.
-  This file is specifically designed for Pyserini prebuilt indices and topics.
-
-  Mirrored verbatim from QueryGym
-  (https://github.com/ls3-lab/QueryGym/blob/main/dataset_registry.yaml)
-  so single-shot results stay directly comparable to their leaderboard.
-
 datasets:
 
 ################### MSMARCO Datasets ########################

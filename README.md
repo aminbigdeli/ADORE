@@ -137,6 +137,52 @@ Traces include the full iterative history — every round's pseudo-passages, BM2
 
 ---
 
+## Precomputed runs & qrels
+
+For reproducibility, `runs/` and `qrels/` ship precomputed TREC run files and relevance judgments for every benchmark reported in the paper, so headline numbers can be reproduced with `trec_eval` alone — no retrieval or LLM calls required.
+
+```
+runs/
+├── TREC/{2019,2020,dlhard}/<method>/runs/
+├── BEIR/{dbpedia-entity,fiqa,scifact,trec-covid,trec-news}/<method>/runs/
+└── BRIGHT/{biology,earth-science,economics,psychology,robotics,stackoverflow,sustainable-living}/<method>/runs/
+
+qrels/
+├── TREC/{2019,2020,dlhard}.qrels
+├── BEIR/{dbpedia-entity,fiqa,scifact,trec-covid,trec-news}.qrels
+└── BRIGHT/{biology,earth-science,economics,psychology,robotics,stackoverflow,sustainable-living}.qrels
+```
+
+**Note:** every run file is truncated to the top-10 documents per query (17MB total across all 204 files, down from 1.4GB). This is sufficient to reproduce every nDCG@10 number reported in the paper — `trec_eval -m ndcg_cut.10` only reads the top-10 ranked documents per query — but **not** sufficient for deeper metrics (`recall.100`, `recall.1000`, `map`), which require the full ranked list and aren't reproducible from these files.
+
+**Evaluating nDCG@10** — all runs are scored the same way, pointing `trec_eval` at the matching qrels file:
+
+```bash
+# BM25 run, any method/benchmark, e.g. ADORE on TREC DL 2020:
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 \
+  qrels/TREC/2020.qrels \
+  runs/TREC/2020/adore/runs/bm25_run.txt
+
+# ThinkQE on BEIR/fiqa:
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 \
+  qrels/BEIR/fiqa.qrels \
+  runs/BEIR/fiqa/thinkqe/runs/bm25_run.txt
+
+# Dense retrieval (ADORE + BGE) on TREC DL-Hard:
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 \
+  qrels/TREC/dlhard.qrels \
+  runs/TREC/dlhard/adore/runs/bge_run.txt
+
+# Dense retrieval (ADORE + Contriever) on BEIR/trec-covid:
+python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 \
+  qrels/BEIR/trec-covid.qrels \
+  runs/BEIR/trec-covid/adore/runs/contriever_run.txt
+```
+
+Swap `-m ndcg_cut.10` for any other `trec_eval` measure (`map`, `recall.100`, `recall.1000`, ...) as needed.
+
+---
+
 ## Caching
 
 - LLM calls cached in `.cache/llm` (keyed by model + prompt + temperature).

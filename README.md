@@ -153,7 +153,7 @@ qrels/
 └── BRIGHT/{biology,earth-science,economics,psychology,robotics,stackoverflow,sustainable-living}.qrels
 ```
 
-**Note:** every run file is truncated to the top-10 documents per query (17MB total across all 204 files, down from 1.4GB). This is sufficient to reproduce every nDCG@10 number reported in the paper — `trec_eval -m ndcg_cut.10` only reads the top-10 ranked documents per query — but **not** sufficient for deeper metrics (`recall.100`, `recall.1000`, `map`), which require the full ranked list and aren't reproducible from these files.
+**Note:** every run file is truncated to the top-10 documents per query (17MB total across all 204 files, down from 1.4GB). This is sufficient to reproduce every nDCG@10 number reported in the paper — `trec_eval -m ndcg_cut.10` only reads the top-10 ranked documents per query.
 
 **Evaluating nDCG@10** — all runs are scored the same way, pointing `trec_eval` at the matching qrels file:
 
@@ -178,8 +178,6 @@ python -m pyserini.eval.trec_eval -c -m ndcg_cut.10 \
   qrels/BEIR/trec-covid.qrels \
   runs/BEIR/trec-covid/adore/runs/contriever_run.txt
 ```
-
-Swap `-m ndcg_cut.10` for any other `trec_eval` measure (`map`, `recall.100`, `recall.1000`, ...) as needed.
 
 ---
 

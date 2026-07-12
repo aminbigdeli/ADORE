@@ -12,13 +12,13 @@ adore/
 ├── src/
 │   ├── agent.py            # Iterative loop: reformulate → search → evaluate
 │   ├── schemas.py          # Document, JudgeResult, Round, SearchHistory dataclasses
-│   ├── query_expansion.py  # Alpha-repetition query construction for BM25
-│   ├── ranking.py          # TREC run file writer (final BM25 ranking)
+│   ├── query_expansion.py  # Alpha-repetition query construction
+│   ├── ranking.py          # TREC run file writer (final ranking)
 │   ├── llm_client.py       # OpenAI wrapper with disk caching and retries
 │   ├── registry.py         # Benchmark registry loader (benchmarks.yaml)
 │   └── tools/
-│       ├── searcher.py     # Pyserini BM25 wrapper
-│       ├── judge.py        # UMBRELA relevance judge (parallel, cached)
+│       ├── searcher.py     # Pyserini wrapper
+│       ├── judge.py        # relevance evaluation
 │       └── reformulator.py # Zero-shot (r1) + feedback-conditioned (r2+) reformulation
 ├── scripts/
 │   ├── run_all.sh          # End-to-end run over all benchmarks

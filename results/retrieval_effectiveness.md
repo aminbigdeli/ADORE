@@ -2,7 +2,7 @@
 
 ADORE with Qwen3-14B consistently improves retrieval 
 effectiveness over BM25 across 31 datasets spanning 
-six benchmark groups.
+six benchmark groups. Experimental results contributed by: [@shirinssalehi](https://github.com/shirinssalehi).
 
 ## 1. BEIR (nDCG@10)
 | Dataset | BM25 | ADORE |
